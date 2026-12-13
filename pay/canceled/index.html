@@ -41,8 +41,16 @@ footer a { margin-right: 16px; }
 <header><span class="dot" aria-hidden="true"></span><span class="brand">ROAM</span></header>
 <h1>No payment made</h1>
 <p>You left the payment page, so nothing was charged. Your ad is saved in Your ads, and you can pay for it there any time before its last day.</p>
-<p><a class="button" href="roamdrive://business/ads">Back to Roam</a></p>
+<p><a class="button" id="back" href="roamdrive://business/ads">Back to Roam</a></p>
 <p>Or tap <strong>◀ Roam</strong> at the top left of your screen.</p>
+<script>
+(function () {
+  var ad = new URLSearchParams(location.search).get('ad');
+  if (!ad || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(ad)) return;
+  var back = document.getElementById('back');
+  back.href = 'roamdrive://business/ad/' + ad;
+})();
+</script>
 <footer><a href="mailto:roamapp.help@gmail.com">roamapp.help@gmail.com</a></footer>
 </main>
 </body>
